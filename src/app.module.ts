@@ -1,5 +1,8 @@
 import { Module } from '@nestjs/common';
 import { createObserveModule } from '@nestjs/observe';
+import { AuthModule } from './auth/auth.module.js';
+import { UserModule } from './user/user.module.js';
+import { BookmarkModule } from './bookmark/bookmark.module.js';
 
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
@@ -14,6 +17,12 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       appSecret: process.env.OBSERVE_APP_SECRET ?? 'YOUR_APP_SECRET',
       serviceId: 'nestjs-crud',
     }),
+
+    AuthModule,
+
+    UserModule,
+
+    BookmarkModule
   ]
 })
 export class AppModule {}
