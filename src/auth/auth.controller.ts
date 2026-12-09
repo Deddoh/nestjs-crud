@@ -7,11 +7,11 @@ export class AuthController{
 
     @Post('/signup')
     signup(){
-        return {message: 'I am signing up'}
+        return this.authService.signup();
     }
 
     @Post('/signin')
     signin(){
-    return {message: 'I am signed in'};
+        return this.authService.signin();
     }
 }
